@@ -76,6 +76,10 @@ func fetch_puzzle_input(
 	if err != nil {
 		print("%v %v ERROR: %v", prefix, resp.StatusCode(), err)
 	}
+	if resp.IsError() {
+		print("%v returned status code %v", prefix, resp.StatusCode())
+		return
+	}
 	data := resp.Body()
 
 	os.MkdirAll(filepath.Dir(file_path), os.ModePerm)
