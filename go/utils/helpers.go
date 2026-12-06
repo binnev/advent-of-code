@@ -2,6 +2,7 @@ package utils
 
 import (
 	"fmt"
+	"math"
 	"strconv"
 )
 
@@ -15,4 +16,8 @@ func ParseInt(s string) int {
 
 func Print(s string, args ...any) {
 	fmt.Println(fmt.Sprintf(s, args...))
+}
+
+func AbsInt(i int) int {
+	return int(math.Abs(float64(i)))
 }
