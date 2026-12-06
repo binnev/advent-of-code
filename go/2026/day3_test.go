@@ -121,6 +121,126 @@ func Test_Day3Part1(t *testing.T) {
 	}
 }
 
+func Test_Day3Part2(t *testing.T) {
+	testcases := []struct {
+		description string
+		input       string
+		expected    string
+	}{
+		{
+			description: "1 straight",
+			input: `
+#...#
+.....
+.....
+.....
+#...#
+		`,
+			expected: "1",
+		},
+		{
+			description: "1 rotated 1 CW",
+			input: `
+.#...
+....#
+.....
+#....
+...#.
+`,
+			expected: "1",
+		},
+		{
+			description: "1 rotated 2 CW",
+			input: `
+..#..
+.....
+#...#
+.....
+..#..
+		`,
+			expected: "1",
+		},
+		{
+			description: "1 rotated 2 CCW",
+			input: `
+....#..
+.......
+#......
+.......
+......#
+.......
+..#....
+		`,
+			expected: "1",
+		},
+		{
+			description: "6 Straight",
+			input: `
+#..#..#
+.......
+.......
+#..#..#
+.......
+.......
+#..#..#
+		`,
+			expected: "6",
+		},
+		{
+			description: "6 rotated 2 CW",
+			input: `
+..#....
+....#..
+.#....#
+...#...
+#....#.
+..#....
+....#..
+		`,
+			expected: "6",
+		},
+		{
+			description: "5 realistic",
+			input: `
+#.###
+.##.#
+##.##
+.#.#.
+.##.#
+		`,
+			expected: "5",
+		},
+		{
+			description: "196 full",
+			input: `
+#######
+#######
+#######
+#######
+#######
+#######
+#######
+		`,
+			expected: "196",
+		},
+		{
+			description: "6 straight mini",
+			input: `
+###
+###
+###
+		`,
+			expected: "6",
+		},
+	}
+	for _, tc := range testcases {
+		t.Run(tc.description, func(t *testing.T) {
+			result := Day3Part2(tc.input)
+			assert.Equal(t, tc.expected, result)
+		})
+	}
+}
+
 func Test_get_unique_squares(t *testing.T) {
 	testcases := []struct {
 		input    string

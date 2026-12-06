@@ -25,7 +25,10 @@ func Day3Part1(input string) string {
 }
 
 func Day3Part2(input string) string {
-	return ""
+	// NOTE: no trim!! We need the '.'s to detect the rotated squares
+	forest := matrix.FromString(strings.TrimSpace(input), "")
+	squares := count_rotated_squares(forest)
+	return fmt.Sprint(squares)
 }
 
 func count_squares(forest matrix.Matrix) int {
@@ -35,6 +38,15 @@ func count_squares(forest matrix.Matrix) int {
 		if is_square_valid(forest, square) {
 			count++
 		}
+	}
+	return count
+}
+
+func count_rotated_squares(forest matrix.Matrix) int {
+	squares := get_unique_squares(forest)
+	count := 0
+	for square := range squares {
+		count += count_valid_rotated_squares(forest, square)
 	}
 	return count
 }
@@ -97,4 +109,47 @@ func is_square_valid(forest matrix.Matrix, square Square) bool {
 		}
 	}
 	return true
+}
+
+// Also consider rotated squares. What I'm going to do here is walk along all
+// the edges simultaneously (clockwise). A square is a valid rotated square if
+// the points equidistant along each edge are all trees:
+//
+// .#...
+// ....#
+// .....
+// #....
+// ...#.
+//
+// (each tree is 1 step along the edge clockwise)
+func count_valid_rotated_squares(forest matrix.Matrix, square Square) int {
+	count := 0
+
+	// Remembering that y is positive down...
+	top_cursor := Coord{square.x_min, square.y_min}    // starts at top-left
+	bottom_cursor := Coord{square.x_max, square.y_max} // starts at bottom-right
+	left_cursor := Coord{square.x_min, square.y_max}   // starts at bottom left
+	right_cursor := Coord{square.x_max, square.y_min}  // starts at top right
+
+	dx := square.x_max - square.x_min
+	for range dx {
+		display := matrix.Matrix{}
+		display[top_cursor] = 'o'
+		display[bottom_cursor] = 'o'
+		display[right_cursor] = 'o'
+		display[left_cursor] = 'o'
+
+		// Do the check before moving the cursors, so we can detect straight
+		// squares too
+		hit := forest[top_cursor] == TREE && forest[bottom_cursor] == TREE && forest[left_cursor] == TREE && forest[right_cursor] == TREE
+		if hit {
+			count++
+		}
+
+		top_cursor[0]++
+		bottom_cursor[0]--
+		left_cursor[1]--
+		right_cursor[1]++
+	}
+	return count
 }
