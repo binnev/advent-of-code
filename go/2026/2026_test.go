@@ -8,6 +8,8 @@ import (
 func Test2026(t *testing.T) {
 	RunAdventTestCases(t, []AdventTestCase{
 		{Day: "2026/day1", Func: Day1Part1, Expected: "138371296"},
-		// {Day: "2026/day1", Func: Day1Part2, Expected: ""},
+		{Day: "2026/day1", Func: Day1Part2, Expected: "445611491"},
+		{Day: "2026/day2", Func: Day2Part1, Expected: "3268"},
+		{Day: "2026/day2", Func: Day2Part2, Expected: "5575"},
 	})
 }
