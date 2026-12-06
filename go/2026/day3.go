@@ -55,21 +55,27 @@ func count_rotated_squares(forest matrix.Matrix) int {
 // the two coords as diagonal corners. Keep only the unique ones.
 func get_unique_squares(forest matrix.Matrix) set.Set[Square] {
 	out := set.Set[Square]{}
-	for coord := range forest {
-		for other_coord := range forest {
-			x1, y1 := coord.Unpack()
-			x2, y2 := other_coord.Unpack()
-			// ignore 0-area squares
-			if x1 == x2 || y1 == y2 {
-				continue
+	_, x_max := forest.Xlim()
+	_, y_max := forest.Ylim()
+	var x1, x2, y1, y2 int
+
+	for x1 = range x_max {
+		for x2 = x1 + 1; x2 <= x_max; x2++ {
+			for y1 = range y_max {
+				for y2 = y1 + 1; y2 <= y_max; y2++ {
+					// ignore 0-area squares
+					if x1 == x2 || y1 == y2 {
+						continue
+					}
+					dx := utils.AbsInt(x1 - x2)
+					dy := utils.AbsInt(y1 - y2)
+					// Ignore non-squares!!!
+					if dx != dy {
+						continue
+					}
+					out.Add(build_square(Coord{x1, y1}, Coord{x2, y2}))
+				}
 			}
-			dx := utils.AbsInt(x1 - x2)
-			dy := utils.AbsInt(y1 - y2)
-			// Ignore non-squares!!!
-			if dx != dy {
-				continue
-			}
-			out.Add(build_square(coord, other_coord))
 		}
 	}
 	return out
