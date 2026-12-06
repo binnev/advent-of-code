@@ -2,6 +2,8 @@ package utils
 
 import (
 	"cmp"
+	"iter"
+	"slices"
 	"sort"
 )
 
@@ -174,6 +176,31 @@ func SortBy[T, O cmp.Ordered](slice []T, getvalue func(val T) O) []T {
 	return slice
 }
 
+func SortIterBy[T, O cmp.Ordered](it iter.Seq[T], getvalue func(val T) O) []T {
+	sort_func := func(left, right T) int {
+		l_val := getvalue(left)
+		r_val := getvalue(right)
+		if l_val < r_val {
+			return -1
+		} else if l_val == r_val {
+			return 0
+		} else if l_val > r_val {
+			return 1
+		}
+		return -69 // the go compiler can't tell the above is exhaustive...
+	}
+	return slices.SortedFunc(it, sort_func)
+}
+
+func TopNIter[T, O cmp.Ordered](
+	it iter.Seq[T],
+	getvalue func(val T) O,
+	n int,
+) []T {
+	sorted := SortIterBy(it, getvalue)
+	return sorted[:n]
+}
+
 // Get the top N most common items in an array
 // Return them in descending order
 func TopN[T comparable](arr []T, N int) []T {
@@ -206,4 +233,21 @@ func Contains[V comparable](arr []V, value V) bool {
 		}
 	}
 	return false
+}
+
+func Count[T comparable](numbers []T) map[T]int {
+	counts := map[T]int{}
+	for _, n := range numbers {
+		counts[n]++
+	}
+	return counts
+}
+
+func Product[T int | float32 | float64](numbers []T) T {
+	prod := numbers[0]
+	rest := numbers[1:]
+	for _, n := range rest {
+		prod *= n
+	}
+	return prod
 }

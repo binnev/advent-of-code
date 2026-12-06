@@ -3,6 +3,7 @@ package main
 import (
 	_2015 "advent/2015"
 	_2025 "advent/2025"
+	_2026 "advent/2026"
 	"advent/utils"
 	"fmt"
 	"os"
@@ -83,4 +84,8 @@ var REGISTRY = map[[3]int]utils.AdventFunc{
 	{2025, 9, 2}:  _2025.Day9Part2,
 	{2025, 10, 1}: _2025.Day10Part1,
 	{2025, 10, 2}: _2025.Day10Part2,
+
+	// 2026
+	{2026, 1, 1}: _2026.Day1Part1,
+	{2026, 1, 2}: _2026.Day1Part2,
 }
