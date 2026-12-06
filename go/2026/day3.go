@@ -3,7 +3,6 @@ package _2026
 import (
 	. "advent/data_structures/coord"
 	"advent/data_structures/matrix"
-	"advent/data_structures/set"
 	"advent/utils"
 	"fmt"
 	"strings"
@@ -34,7 +33,7 @@ func Day3Part2(input string) string {
 func count_squares(forest matrix.Matrix) int {
 	squares := get_unique_squares(forest)
 	count := 0
-	for square := range squares {
+	for _, square := range squares {
 		if is_square_valid(forest, square) {
 			count++
 		}
@@ -45,7 +44,7 @@ func count_squares(forest matrix.Matrix) int {
 func count_rotated_squares(forest matrix.Matrix) int {
 	squares := get_unique_squares(forest)
 	count := 0
-	for square := range squares {
+	for _, square := range squares {
 		count += count_valid_rotated_squares(forest, square)
 	}
 	return count
@@ -53,8 +52,8 @@ func count_rotated_squares(forest matrix.Matrix) int {
 
 // Consider every coord in the forest vs every other coord. Build a square with
 // the two coords as diagonal corners. Keep only the unique ones.
-func get_unique_squares(forest matrix.Matrix) set.Set[Square] {
-	out := set.Set[Square]{}
+func get_unique_squares(forest matrix.Matrix) []Square {
+	out := make([]Square, calculate_n_squares(forest))
 	_, x_max := forest.Xlim()
 	_, y_max := forest.Ylim()
 	var x1, x2, y1, y2 int
@@ -73,12 +72,29 @@ func get_unique_squares(forest matrix.Matrix) set.Set[Square] {
 					if dx != dy {
 						continue
 					}
-					out.Add(build_square(Coord{x1, y1}, Coord{x2, y2}))
+					out = append(out, (build_square(Coord{x1, y1}, Coord{x2, y2})))
 				}
 			}
 		}
 	}
 	return out
+}
+
+// Calculate how many squares we will find. Can be used to preallocate memory.
+func calculate_n_squares(forest matrix.Matrix) int {
+	_, x_max := forest.Xlim()
+	_, y_max := forest.Ylim()
+	size := 1  // The size of square we're looking for
+	count := 0 // Total number of squares found
+	n_x := 0   // Number of `size` size squares found in the x-direction
+	n_y := 0   // Number of `size` size squares found in the y-direction
+	for size <= x_max && size <= y_max {
+		n_x = (x_max - size + 1)
+		n_y = (y_max - size + 1)
+		count += n_x * n_y
+		size++
+	}
+	return count
 }
 
 // Store the x/y min/max so that Squares de-duplicate when added to a Set

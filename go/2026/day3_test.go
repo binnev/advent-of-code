@@ -301,6 +301,7 @@ func Test_get_unique_squares(t *testing.T) {
 			forest := matrix.FromString(strings.TrimSpace(tc.input), "")
 			squares := get_unique_squares(forest)
 			assert.Equal(t, tc.expected, len(squares))
+			assert.Equal(t, tc.expected, calculate_n_squares(forest))
 		})
 	}
 }
