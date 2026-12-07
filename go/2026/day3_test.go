@@ -359,3 +359,19 @@ func Test_is_square_valid(t *testing.T) {
 		})
 	}
 }
+
+func Benchmark_get_unique_squares(b *testing.B) {
+	forest := matrix.FromString(
+		strings.TrimSpace(`
+#.###
+.##.#
+##.##
+.#.#.
+.##.#
+`),
+		".",
+	)
+	for b.Loop() {
+		get_unique_squares(forest)
+	}
+}
