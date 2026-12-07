@@ -2,6 +2,7 @@ package _2026
 
 import (
 	"advent/data_structures/matrix"
+	"slices"
 	"strings"
 	"testing"
 
@@ -300,7 +301,7 @@ func Test_get_unique_squares(t *testing.T) {
 		t.Run(tc.input, func(t *testing.T) {
 			forest := matrix.FromString(strings.TrimSpace(tc.input), "")
 			squares := get_unique_squares(forest)
-			assert.Equal(t, tc.expected, len(squares))
+			assert.Equal(t, tc.expected, len(slices.Collect(squares)))
 			assert.Equal(t, tc.expected, calculate_n_squares(forest))
 		})
 	}

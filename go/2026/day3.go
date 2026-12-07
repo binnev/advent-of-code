@@ -3,8 +3,8 @@ package _2026
 import (
 	. "advent/data_structures/coord"
 	"advent/data_structures/matrix"
-	"advent/utils"
 	"fmt"
+	"iter"
 	"strings"
 )
 
@@ -24,8 +24,7 @@ func Day3Part1(input string) string {
 }
 
 func Day3Part2(input string) string {
-	// NOTE: no trim!! We need the '.'s to detect the rotated squares
-	forest := matrix.FromString(strings.TrimSpace(input), "")
+	forest := matrix.FromString(strings.TrimSpace(input), ".")
 	squares := count_rotated_squares(forest)
 	return fmt.Sprint(squares)
 }
@@ -33,7 +32,7 @@ func Day3Part2(input string) string {
 func count_squares(forest matrix.Matrix) int {
 	squares := get_unique_squares(forest)
 	count := 0
-	for _, square := range squares {
+	for square := range squares {
 		if is_square_valid(forest, square) {
 			count++
 		}
@@ -44,53 +43,53 @@ func count_squares(forest matrix.Matrix) int {
 func count_rotated_squares(forest matrix.Matrix) int {
 	squares := get_unique_squares(forest)
 	count := 0
-	for _, square := range squares {
+	for square := range squares {
 		count += count_valid_rotated_squares(forest, square)
 	}
 	return count
 }
 
-// Consider every coord in the forest vs every other coord. Build a square with
-// the two coords as diagonal corners. Keep only the unique ones.
-func get_unique_squares(forest matrix.Matrix) []Square {
-	out := make([]Square, calculate_n_squares(forest))
-	_, x_max := forest.Xlim()
-	_, y_max := forest.Ylim()
-	var x1, x2, y1, y2 int
+// Get every possible unique square in the forest. Keep increasing the square
+// size until it no longer fits in the forest. For a given size, tile it in x,y
+// to find all the possible square positions of that size. Returns an iterator
+// so we do not have to store all the squares in memory at once.
+func get_unique_squares(forest matrix.Matrix) iter.Seq[Square] {
 
-	for x1 = range x_max {
-		for x2 = x1 + 1; x2 <= x_max; x2++ {
-			for y1 = range y_max {
-				for y2 = y1 + 1; y2 <= y_max; y2++ {
-					// ignore 0-area squares
-					if x1 == x2 || y1 == y2 {
-						continue
+	iter_func := func(yield func(Square) bool) {
+
+		_, xlim := forest.Xlim()
+		_, ylim := forest.Ylim()
+
+		for size := 1; size <= xlim && size <= ylim; size++ {
+			// Calculate the number of squares that will fit in the x- and
+			// y-directions
+			nx := (xlim - size + 1)
+			ny := (ylim - size + 1)
+
+			for x := range nx {
+				for y := range ny {
+					s := Square{x, x + size, y, y + size}
+					if !yield(s) {
+						return
 					}
-					dx := utils.AbsInt(x1 - x2)
-					dy := utils.AbsInt(y1 - y2)
-					// Ignore non-squares!!!
-					if dx != dy {
-						continue
-					}
-					out = append(out, (build_square(Coord{x1, y1}, Coord{x2, y2})))
 				}
 			}
 		}
 	}
-	return out
+	return iter_func
 }
 
 // Calculate how many squares we will find. Can be used to preallocate memory.
 func calculate_n_squares(forest matrix.Matrix) int {
-	_, x_max := forest.Xlim()
-	_, y_max := forest.Ylim()
+	_, xlim := forest.Xlim()
+	_, ylim := forest.Ylim()
 	size := 1  // The size of square we're looking for
 	count := 0 // Total number of squares found
 	n_x := 0   // Number of `size` size squares found in the x-direction
 	n_y := 0   // Number of `size` size squares found in the y-direction
-	for size <= x_max && size <= y_max {
-		n_x = (x_max - size + 1)
-		n_y = (y_max - size + 1)
+	for size <= xlim && size <= ylim {
+		n_x = (xlim - size + 1)
+		n_y = (ylim - size + 1)
 		count += n_x * n_y
 		size++
 	}
