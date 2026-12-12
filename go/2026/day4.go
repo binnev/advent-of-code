@@ -19,7 +19,9 @@ func Day4Part1(input string) string {
 }
 
 func Day4Part2(input string) string {
-	return ""
+	parts := strings.Split(input, "\n")
+	input = strings.Join(parts, "")
+	return Day4Part1(input)
 }
 
 // Consider increasingly long substrings starting from the start of the string.
@@ -66,4 +68,8 @@ func does_pattern_match(pattern, s []byte) string {
 	}
 	// Return the pattern with resolved wildcards
 	return string(pattern)
+}
+
+func join_lines(input string) string {
+	return strings.ReplaceAll(input, "\n", "")
 }
