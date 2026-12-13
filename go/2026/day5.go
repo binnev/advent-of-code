@@ -25,11 +25,46 @@ func Day5Part1(input string) string {
 			}
 		}
 	}
-	prod := utils.Sum(slices.Collect(maps.Keys(numbers)))
-	return fmt.Sprint(prod)
+	sum := utils.Sum(slices.Collect(maps.Keys(numbers)))
+	return fmt.Sprint(sum)
 }
+
+// The elves want to see ALL the numbers that can be produced with an unlimited
+// number of button presses. We need to prevent following infinite loops. Treat
+// each number as a node on a graph, and BFS it. The set of "seen" numbers
+// prevents inf loops.
 func Day5Part2(input string) string {
-	return ""
+	instructions := parse_instructions(input)
+	numbers := set.Set[int]{}
+	numbers.Add(0)
+	frontier := set.Set[int]{}
+	frontier.Add(0)
+
+	get_neighbours := func(n int, instructions []Instruction) []int {
+		return utils.Map(
+			func(i Instruction) int { return maybe_apply(n, i) },
+			instructions,
+		)
+	}
+
+	for {
+		new_frontier := set.Set[int]{}
+		for n := range frontier {
+			neighbours := get_neighbours(n, instructions)
+			for _, neighbour := range neighbours {
+				if !numbers.Contains(neighbour) {
+					new_frontier.Add(neighbour)
+				}
+			}
+		}
+		if len(new_frontier) == 0 {
+			break
+		}
+		numbers = numbers.Union(new_frontier)
+		frontier = new_frontier
+	}
+	sum := utils.Sum(slices.Collect(maps.Keys(numbers)))
+	return fmt.Sprint(sum)
 }
 
 // An instruction manipulates an integer. Any state it needs to do this must be
@@ -122,4 +157,16 @@ func parse_instruction(s string) Instruction {
 
 func parse_instructions(input string) []Instruction {
 	return utils.Map(parse_instruction, strings.Fields(input))
+}
+
+// Apply the instruction, but only if the result is 4 digits or fewer. Else
+// return the original int.
+func maybe_apply(n int, instruction Instruction) int {
+	new := instruction.apply(n)
+	s := fmt.Sprint(new)
+	if len(s) > 4 {
+		return n
+	} else {
+		return new
+	}
 }

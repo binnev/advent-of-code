@@ -16,7 +16,7 @@ func Test_Day5Part1(t *testing.T) {
 }
 func Test_Day5Part2(t *testing.T) {
 	result := Day5Part2(day5_example)
-	assert.Equal(t, "", result)
+	assert.Equal(t, "35332647", result)
 }
 
 func Test_instructions(t *testing.T) {
