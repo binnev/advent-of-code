@@ -94,4 +94,6 @@ var REGISTRY = map[[3]int]utils.AdventFunc{
 	{2026, 3, 2}: _2026.Day3Part2,
 	{2026, 4, 1}: _2026.Day4Part1,
 	{2026, 4, 2}: _2026.Day4Part2,
+	{2026, 5, 1}: _2026.Day5Part1,
+	{2026, 5, 2}: _2026.Day5Part2,
 }

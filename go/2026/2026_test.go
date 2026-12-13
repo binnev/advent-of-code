@@ -14,5 +14,7 @@ func Test2026(t *testing.T) {
 		{Day: "2026/day3", Func: Day3Part1, Expected: "336"},
 		{Day: "2026/day3", Func: Day3Part2, Expected: "1548"},
 		{Day: "2026/day4", Func: Day4Part1, Expected: "7862"},
+		{Day: "2026/day4", Func: Day4Part2, Expected: "1749"},
+		{Day: "2026/day5", Func: Day5Part1, Expected: "18787"},
 	})
 }
