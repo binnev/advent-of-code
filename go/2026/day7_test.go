@@ -25,64 +25,54 @@ func Test_Day7Part2(t *testing.T) {
 	assert.Equal(t, "", result)
 }
 
-func Test_(t *testing.T) {
-	locs := parse_locations(day7_example)
-	assert.Equal(t, Absolute{10606, 13707}, locs["A"])
-	assert.Equal(t, Relative{17, -161, "A"}, locs["B"])
+func Test_parse_constraints(t *testing.T) {
+	locs := parse_constraints(day7_example)
+	assert.Equal(t, Absolute{"A", 10606, 13707}, locs[0])
+	assert.Equal(t, Relative{"B", 17, -161, "A"}, locs[1])
 }
 
-func Test_test_parse_loc(t *testing.T) {
+func Test_test_parse_con(t *testing.T) {
 	testcases := []struct {
-		line          string
-		expected_name string
-		expected_pos  LazyLoc
+		line     string
+		expected Constraint
 	}{
 		{
-			line:          "A is at 10606,13707",
-			expected_name: "A",
-			expected_pos:  Absolute{10606, 13707},
+			line:     "A is at 10606,13707",
+			expected: Absolute{"A", 10606, 13707},
 		},
 		{
-			line:          "B is +17,-161 from A",
-			expected_name: "B",
-			expected_pos:  Relative{17, -161, "A"},
+			line:     "B is +17,-161 from A",
+			expected: Relative{"B", 17, -161, "A"},
 		},
 		{
-			line:          "C is -91,+60 from D",
-			expected_name: "C",
-			expected_pos:  Relative{-91, 60, "D"},
+			line:     "C is -91,+60 from D",
+			expected: Relative{"C", -91, 60, "D"},
 		},
 		{
-			line:          "E is at 10379,13888",
-			expected_name: "E",
-			expected_pos:  Absolute{10379, 13888},
+			line:     "E is at 10379,13888",
+			expected: Absolute{"E", 10379, 13888},
 		},
 		{
-			line:          "G is +0,-0 from H",
-			expected_name: "G",
-			expected_pos:  Relative{0, 0, "H"},
+			line:     "G is +0,-0 from H",
+			expected: Relative{"G", 0, 0, "H"},
 		},
 		{
-			line:          "SHOVEL is between F and C",
-			expected_name: "SHOVEL",
-			expected_pos:  Between{"F", "C"},
+			line:     "SHOVEL is between F and C",
+			expected: Between{"SHOVEL", "F", "C"},
 		},
 		{
-			line:          "F is at 9960,13817",
-			expected_name: "F",
-			expected_pos:  Absolute{9960, 13817},
+			line:     "F is at 9960,13817",
+			expected: Absolute{"F", 9960, 13817},
 		},
 		{
-			line:          "D is between E and B",
-			expected_name: "D",
-			expected_pos:  Between{"E", "B"},
+			line:     "D is between E and B",
+			expected: Between{"D", "E", "B"},
 		},
 	}
 	for _, tc := range testcases {
 		t.Run(tc.line, func(t *testing.T) {
-			name, pos := parse_loc(tc.line)
-			assert.Equal(t, tc.expected_pos, pos)
-			assert.Equal(t, tc.expected_name, name)
+			con := parse_constraint(tc.line)
+			assert.Equal(t, tc.expected, con)
 		})
 	}
 }
@@ -90,4 +80,10 @@ func Test_test_parse_loc(t *testing.T) {
 func Test_get_halfway(t *testing.T) {
 	assert.Equal(t, 122, get_halfway(121, 123))
 	assert.Equal(t, 460, get_halfway(456, 464))
+	assert.Equal(t, 0, get_halfway(-69, 69))
+	assert.Equal(t, 0, get_halfway(69, -69))
+	assert.Equal(t, 50, get_halfway(0, 100))
+	assert.Equal(t, 50, get_halfway(100, 0))
+	assert.Equal(t, -50, get_halfway(0, -100))
+	assert.Equal(t, -50, get_halfway(-100, 0))
 }
