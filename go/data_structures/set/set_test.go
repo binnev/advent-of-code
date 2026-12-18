@@ -103,3 +103,11 @@ func TestUnion(t *testing.T) {
 	assert.Equal(t, FromSlice([]int{1, 2}), left, "left should be unchanged")
 	assert.Equal(t, FromSlice([]int{2, 3, 4}), right, "right should be unchanged")
 }
+
+func TestDiff(t *testing.T) {
+	left := FromSlice([]int{1, 2})
+	right := FromSlice([]int{1, 2, 3})
+	diff := right.Diff(left)
+	expected := FromSlice([]int{3})
+	assert.Equal(t, diff, expected)
+}

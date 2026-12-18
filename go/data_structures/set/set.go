@@ -43,6 +43,17 @@ func (s Set[T]) Union(other Set[T]) Set[T] {
 	return new
 }
 
+// Return a set with all the values that are not present in `other`
+func (s Set[T]) Diff(other Set[T]) Set[T] {
+	new := Set[T]{}
+	for item := range s {
+		if !other.Contains(item) {
+			new.Add(item)
+		}
+	}
+	return new
+}
+
 // Merge another set into this set in place
 func (s Set[T]) Update(other Set[T]) {
 	for item := range other {
