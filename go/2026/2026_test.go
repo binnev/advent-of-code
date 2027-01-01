@@ -19,5 +19,6 @@ func Test2026(t *testing.T) {
 		{Day: "2026/day5", Func: Day5Part2, Expected: "41068008"},
 		// {Day: "2026/day7", Func: Day7Part1, Expected: "15512,14274"},
 		{Day: "2026/day8", Func: Day8Part1, Expected: "hbcqvrhdnhbnvrhb"},
+		{Day: "2026/day9", Func: Day9Part1, Expected: "8071106047"},
 	})
 }
