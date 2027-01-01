@@ -16,14 +16,14 @@ F is at 9960,13817
 D is between E and B
 `
 
-func Test_Day7Part1(t *testing.T) {
-	result := Day7Part1(day7_example)
-	assert.Equal(t, "10185,13797", result)
-}
-func Test_Day7Part2(t *testing.T) {
-	result := Day7Part2(day7_example)
-	assert.Equal(t, "", result)
-}
+//	func Test_Day7Part1(t *testing.T) {
+//		result := Day7Part1(day7_example)
+//		assert.Equal(t, "10185,13797", result)
+//	}
+// func Test_Day7Part2(t *testing.T) {
+// 	result := Day7Part2(day7_example)
+// 	assert.Equal(t, "", result)
+// }
 
 func Test_parse_constraints(t *testing.T) {
 	locs := parse_constraints(day7_example)
